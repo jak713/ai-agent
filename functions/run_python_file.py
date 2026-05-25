@@ -1,5 +1,28 @@
 from os import path
 import subprocess
+from google.genai import types
+
+schema_run_python_file = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Lists files in a specified directory relative to the working directory, providing file size and directory status",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        required=['file_path'],
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="File path of the Python file to be run, relative to the working directory",
+            ),
+            "args": types.Schema(
+                type=types.Type.ARRAY,
+                items=types.Schema(
+                    type=types.Type.STRING
+                ),
+                description="List of arguments to be passed to the subprocess command. Can be a list of strings or None"
+            )
+        },
+    ),
+)
 
 def run_python_file(working_dir: str, file_path: str, args: list[str] | None = None) -> str:
     try:

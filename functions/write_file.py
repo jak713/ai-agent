@@ -1,4 +1,23 @@
 from os import path, makedirs
+from google.genai import types
+
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="Overwrites (or writes if file does not exist) file at file_path relative to the working directory with specified content",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="File path to write the content to, relative to the working directory (default is the working directory itself)",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="Content to write into file.",
+            ),
+        },
+    ),
+)
 
 def write_file(working_dir: str, file_path: str, content: str) -> str:
     try:
