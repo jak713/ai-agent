@@ -19,9 +19,9 @@ schema_write_file = types.FunctionDeclaration(
     ),
 )
 
-def write_file(working_dir: str, file_path: str, content: str) -> str:
+def write_file(working_directory: str, file_path: str, content: str) -> str:
     try:
-        wdir_abs = path.abspath(working_dir)
+        wdir_abs = path.abspath(working_directory)
         
         target = path.normpath(path.join(wdir_abs, file_path))
         if path.isdir(target):
